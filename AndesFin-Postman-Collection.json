@@ -1,0 +1,430 @@
+{
+  "info": {
+    "_postman_id": "andesfin-microservice-collection",
+    "name": "AndesFin Microservice API",
+    "description": "Colección de endpoints para el microservicio de optimización de inversiones AndesFin",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Usuarios",
+      "item": [
+        {
+          "name": "1. Obtener todos los usuarios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/usuarios",
+              "host": ["{{base_url}}"],
+              "path": ["usuarios"]
+            },
+            "description": "Obtiene la lista completa de usuarios registrados"
+          },
+          "response": []
+        },
+        {
+          "name": "2. Obtener usuario por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/usuarios/a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+              "host": ["{{base_url}}"],
+              "path": ["usuarios", "a1b2c3d4-e5f6-7890-abcd-ef1234567890"]
+            },
+            "description": "Obtiene un usuario específico por su UUID"
+          },
+          "response": []
+        },
+        {
+          "name": "3. Crear nuevo usuario",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Pedro Rodríguez\",\n  \"email\": \"pedro.rodriguez@email.com\",\n  \"capitalDisponible\": 6500.00\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/usuarios",
+              "host": ["{{base_url}}"],
+              "path": ["usuarios"]
+            },
+            "description": "Crea un nuevo usuario (sin necesidad de proporcionar ID)"
+          },
+          "response": []
+        },
+        {
+          "name": "4. Actualizar usuario",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Juan Carlos Pérez\",\n  \"capitalDisponible\": 7500.00\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/usuarios/a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+              "host": ["{{base_url}}"],
+              "path": ["usuarios", "a1b2c3d4-e5f6-7890-abcd-ef1234567890"]
+            },
+            "description": "Actualiza los datos de un usuario existente"
+          },
+          "response": []
+        },
+        {
+          "name": "5. Eliminar usuario",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/usuarios/a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+              "host": ["{{base_url}}"],
+              "path": ["usuarios", "a1b2c3d4-e5f6-7890-abcd-ef1234567890"]
+            },
+            "description": "Elimina un usuario (retorna 204 No Content)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Productos",
+      "item": [
+        {
+          "name": "1. Obtener productos activos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/productos",
+              "host": ["{{base_url}}"],
+              "path": ["productos"]
+            },
+            "description": "Obtiene la lista de productos financieros activos (solo activos=true)"
+          },
+          "response": []
+        },
+        {
+          "name": "2. Obtener todos los productos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/productos/todos",
+              "host": ["{{base_url}}"],
+              "path": ["productos", "todos"]
+            },
+            "description": "Obtiene todos los productos (activos e inactivos)"
+          },
+          "response": []
+        },
+        {
+          "name": "3. Obtener producto por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/productos/f6g7h8i9-j0k1-2345-fghi-678901234567",
+              "host": ["{{base_url}}"],
+              "path": ["productos", "f6g7h8i9-j0k1-2345-fghi-678901234567"]
+            },
+            "description": "Obtiene un producto específico por su UUID"
+          },
+          "response": []
+        },
+        {
+          "name": "4. Crear nuevo producto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Fondo Inmobiliario\",\n  \"descripcion\": \"Fondo de inversión en bienes raíces\",\n  \"costo\": 2000.00,\n  \"porcentajeRetorno\": 7.50,\n  \"activo\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/productos",
+              "host": ["{{base_url}}"],
+              "path": ["productos"]
+            },
+            "description": "Crea un nuevo producto financiero"
+          },
+          "response": []
+        },
+        {
+          "name": "5. Actualizar producto",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Fondo Acciones Tech Premium\",\n  \"descripcion\": \"Fondo actualizado de acciones tecnológicas\",\n  \"costo\": 1200.00,\n  \"porcentajeRetorno\": 9.50,\n  \"activo\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/productos/f6g7h8i9-j0k1-2345-fghi-678901234567",
+              "host": ["{{base_url}}"],
+              "path": ["productos", "f6g7h8i9-j0k1-2345-fghi-678901234567"]
+            },
+            "description": "Actualiza un producto existente"
+          },
+          "response": []
+        },
+        {
+          "name": "6. Eliminar producto",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/productos/f6g7h8i9-j0k1-2345-fghi-678901234567",
+              "host": ["{{base_url}}"],
+              "path": ["productos", "f6g7h8i9-j0k1-2345-fghi-678901234567"]
+            },
+            "description": "Elimina un producto (retorna 204 No Content)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Simulaciones",
+      "item": [
+        {
+          "name": "1. ÉXITO - Simulación con ganancias óptimas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuario_id\": \"a1b2c3d4-e5f6-7890-abcd-ef1234567890\",\n  \"capital_disponible\": 3000.00,\n  \"productos\": [\n    {\n      \"nombre\": \"Fondo Acciones Tech\",\n      \"precio\": 1000.00,\n      \"porcentaje_ganancia\": 8.50\n    },\n    {\n      \"nombre\": \"Bonos Corporativos AAA\",\n      \"precio\": 500.00,\n      \"porcentaje_ganancia\": 5.25\n    },\n    {\n      \"nombre\": \"ETF Global\",\n      \"precio\": 1500.00,\n      \"porcentaje_ganancia\": 12.00\n    },\n    {\n      \"nombre\": \"Fondo de Dividendos\",\n      \"precio\": 800.00,\n      \"porcentaje_ganancia\": 6.75\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/simulaciones",
+              "host": ["{{base_url}}"],
+              "path": ["simulaciones"]
+            },
+            "description": "Realiza una simulación exitosa de inversión con ganancias óptimas\n\nCapital: $3,000\nProductos candidatos: 4\nEsperado: Selecciona ETF Global + Fondo Acciones Tech\nGanancia Total: $265.00\nRetorno: 10.60%"
+          },
+          "response": []
+        },
+        {
+          "name": "2. ERROR - Fondos insuficientes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuario_id\": \"b2c3d4e5-f6g7-8901-bcde-f23456789012\",\n  \"capital_disponible\": 500.00,\n  \"productos\": [\n    {\n      \"nombre\": \"Fondo Premium\",\n      \"precio\": 3000.00,\n      \"porcentaje_ganancia\": 15.00\n    },\n    {\n      \"nombre\": \"Acciones Blue Chip\",\n      \"precio\": 1200.00,\n      \"porcentaje_ganancia\": 9.50\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/simulaciones",
+              "host": ["{{base_url}}"],
+              "path": ["simulaciones"]
+            },
+            "description": "Intenta realizar simulación sin capital suficiente\n\nCapital: $500\nProducto más barato: $1,200\nDiferencia: $700\n\nEsperado: HTTP 400 + ErrorResponseDTO"
+          },
+          "response": []
+        },
+        {
+          "name": "3. ÉXITO - Simulación con múltiples productos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuario_id\": \"d4e5f6g7-h8i9-0123-defg-456789012345\",\n  \"capital_disponible\": 4000.00,\n  \"productos\": [\n    {\n      \"nombre\": \"ETF Global\",\n      \"precio\": 1500.00,\n      \"porcentaje_ganancia\": 12.00\n    },\n    {\n      \"nombre\": \"Fondo Acciones Tech\",\n      \"precio\": 1000.00,\n      \"porcentaje_ganancia\": 8.50\n    },\n    {\n      \"nombre\": \"Bonos Corporativos AAA\",\n      \"precio\": 500.00,\n      \"porcentaje_ganancia\": 5.25\n    },\n    {\n      \"nombre\": \"Fondo de Dividendos\",\n      \"precio\": 800.00,\n      \"porcentaje_ganancia\": 6.75\n    },\n    {\n      \"nombre\": \"Bonos del Tesoro\",\n      \"precio\": 1200.00,\n      \"porcentaje_ganancia\": 4.50\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/simulaciones",
+              "host": ["{{base_url}}"],
+              "path": ["simulaciones"]
+            },
+            "description": "Realiza simulación con capital más alto y múltiples opciones\n\nCapital: $4,000\nProductos: 5\nEsperado: Combina múltiples productos para maximizar ganancia\nEficiencia de capital: ~95%"
+          },
+          "response": []
+        },
+        {
+          "name": "4. ÉXITO - Simulación conservadora",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuario_id\": \"b2c3d4e5-f6g7-8901-bcde-f23456789012\",\n  \"capital_disponible\": 1000.00,\n  \"productos\": [\n    {\n      \"nombre\": \"Bonos del Tesoro\",\n      \"precio\": 1200.00,\n      \"porcentaje_ganancia\": 4.50\n    },\n    {\n      \"nombre\": \"Cuenta de Ahorro\",\n      \"precio\": 0.00,\n      \"porcentaje_ganancia\": 1.50\n    },\n    {\n      \"nombre\": \"Fondo Conservador\",\n      \"precio\": 600.00,\n      \"porcentaje_ganancia\": 3.25\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/simulaciones",
+              "host": ["{{base_url}}"],
+              "path": ["simulaciones"]
+            },
+            "description": "Simulación con opciones conservadoras\n\nCapital: $1,000\nEsperado: Selecciona Fondo Conservador\nGanancia mínima pero viable"
+          },
+          "response": []
+        },
+        {
+          "name": "5. Obtener simulaciones de usuario",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/simulaciones/a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+              "host": ["{{base_url}}"],
+              "path": ["simulaciones", "a1b2c3d4-e5f6-7890-abcd-ef1234567890"]
+            },
+            "description": "Obtiene el historial de todas las simulaciones de un usuario específico\n\nOrdenadas por fecha (más recientes primero)"
+          },
+          "response": []
+        },
+        {
+          "name": "6. Obtener detalles de simulación",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/simulaciones/detalle/f6g7h8i9-j0k1-2345-fghi-678901234567",
+              "host": ["{{base_url}}"],
+              "path": ["simulaciones", "detalle", "f6g7h8i9-j0k1-2345-fghi-678901234567"]
+            },
+            "description": "Obtiene los detalles completos de una simulación específica por su ID\n\n(Reemplaza el UUID con uno de una simulación existente)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Validaciones y Errores",
+      "item": [
+        {
+          "name": "ERROR - Usuario no existe",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/usuarios/00000000-0000-0000-0000-000000000000",
+              "host": ["{{base_url}}"],
+              "path": ["usuarios", "00000000-0000-0000-0000-000000000000"]
+            },
+            "description": "Intenta obtener usuario que no existe\n\nEsperado: HTTP 404 + {\"error\": \"Recurso no encontrado\", ...}"
+          },
+          "response": []
+        },
+        {
+          "name": "ERROR - Validación: usuario_id vacío",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuario_id\": null,\n  \"capital_disponible\": 3000.00,\n  \"productos\": [{\"nombre\": \"Test\", \"precio\": 100.00, \"porcentaje_ganancia\": 5.00}]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/simulaciones",
+              "host": ["{{base_url}}"],
+              "path": ["simulaciones"]
+            },
+            "description": "Intenta crear simulación sin usuario_id\n\nEsperado: HTTP 400 + errores de validación"
+          },
+          "response": []
+        },
+        {
+          "name": "ERROR - Validación: capital <= 0",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuario_id\": \"a1b2c3d4-e5f6-7890-abcd-ef1234567890\",\n  \"capital_disponible\": 0,\n  \"productos\": [{\"nombre\": \"Test\", \"precio\": 100.00, \"porcentaje_ganancia\": 5.00}]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/simulaciones",
+              "host": ["{{base_url}}"],
+              "path": ["simulaciones"]
+            },
+            "description": "Intenta crear simulación con capital 0\n\nEsperado: HTTP 400 + error de validación"
+          },
+          "response": []
+        },
+        {
+          "name": "ERROR - Validación: productos vacío",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuario_id\": \"a1b2c3d4-e5f6-7890-abcd-ef1234567890\",\n  \"capital_disponible\": 3000.00,\n  \"productos\": []\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/simulaciones",
+              "host": ["{{base_url}}"],
+              "path": ["simulaciones"]
+            },
+            "description": "Intenta crear simulación sin productos\n\nEsperado: HTTP 400 + error de validación"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080/api",
+      "type": "string"
+    }
+  ]
+}

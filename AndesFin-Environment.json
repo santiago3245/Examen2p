@@ -1,0 +1,94 @@
+{
+  "id": "andesfin-environment",
+  "name": "AndesFin - Local Development",
+  "values": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080/api",
+      "enabled": true
+    },
+    {
+      "key": "host",
+      "value": "localhost",
+      "enabled": true
+    },
+    {
+      "key": "port",
+      "value": "8080",
+      "enabled": true
+    },
+    {
+      "key": "schema",
+      "value": "http",
+      "enabled": true
+    },
+    {
+      "key": "usuario_id_juan",
+      "value": "a1b2c3d4e5f61890abcdef1234567890",
+      "enabled": true
+    },
+    {
+      "key": "usuario_id_maria",
+      "value": "b2c3d4e5a6b72901bcdefа3456789012",
+      "enabled": true
+    },
+    {
+      "key": "usuario_id_carlos",
+      "value": "c3d4e5f6a7b83012cdefab5678901234",
+      "enabled": true
+    },
+    {
+      "key": "usuario_id_ana",
+      "value": "d4e5f6a7a8b94123defbcd6789012345",
+      "enabled": true
+    },
+    {
+      "key": "usuario_id_roberto",
+      "value": "e5f6a7b8a9c05234efacde7890123456",
+      "enabled": true
+    },
+    {
+      "key": "producto_id_tech",
+      "value": "f6a7b8c9a0b16345fabcdf8901234567",
+      "enabled": true
+    },
+    {
+      "key": "producto_id_bonos",
+      "value": "a7b8c9d0a1b27456fbcdef9012345678",
+      "enabled": true
+    },
+    {
+      "key": "producto_id_etf",
+      "value": "b8c9d0e1a2b38567fcdefа0123456789",
+      "enabled": true
+    },
+    {
+      "key": "producto_id_dividendos",
+      "value": "c9d0e1f2a3b49678fdefab1234567890",
+      "enabled": true
+    },
+    {
+      "key": "producto_id_tesoro",
+      "value": "d0e1f2a3a4b50789feabbc2345678901",
+      "enabled": true
+    },
+    {
+      "key": "producto_id_conservador",
+      "value": "e1f2a3b4a5b61890fbbbcd3456789012",
+      "enabled": true
+    },
+    {
+      "key": "producto_id_crowdfunding",
+      "value": "f2a3b4c5a6b72901fccdde4567890123",
+      "enabled": true
+    },
+    {
+      "key": "producto_id_bluechip",
+      "value": "a3b4c5d6a7b83012fddeef5678901234",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment",
+  "_postman_exported_at": "2026-06-19T10:00:00.000Z",
+  "_postman_exported_using": "Postman/11.0.0"
+}
